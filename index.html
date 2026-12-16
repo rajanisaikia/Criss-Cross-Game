@@ -1587,22 +1587,21 @@
 
             async function initFirebase() {
                 try {
-                    if (typeof __firebase_config === 'undefined') {
-                        if (firebaseAuthBadge) {
-                            firebaseAuthBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Offline`;
-                        }
-                        return;
-                    }
-                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const firebaseConfig = {
+                        apiKey: "AIzaSyBWlQt-ypAL9CZD9VKpBBMus-W0a53FC0I",
+                        authDomain: "rlx-market.firebaseapp.com",
+                        databaseURL: "https://rlx-market-default-rtdb.firebaseio.com",
+                        projectId: "rlx-market",
+                        storageBucket: "rlx-market.firebasestorage.app",
+                        messagingSenderId: "269190894781",
+                        appId: "1:269190894781:web:a69f07144a3effd0d5d3d4",
+                        measurementId: "G-LJ3E6HH240"
+                    };
                     const app = initializeApp(firebaseConfig);
                     db = getFirestore(app);
                     auth = getAuth(app);
 
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
+                    await signInAnonymously(auth);
 
                     onAuthStateChanged(auth, async (user) => {
                         currentUser = user;
@@ -4819,4 +4818,4 @@
         });
     </script>
 </body>
-                          </html>
+    </html>
